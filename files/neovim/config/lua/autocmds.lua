@@ -73,10 +73,11 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("TermOpen", {
   desc = "Terminal buffer settings",
   group = augroups.terminal,
-  callback = function()
+  callback = function(event)
     vim.opt_local.number = false
     vim.opt_local.relativenumber = false
     vim.opt_local.scrolloff = 0
+    vim.b[event.buf].minicompletion_disable = true
   end,
 })
 

@@ -20,6 +20,7 @@ vim.opt.confirm = true
 -- overrides for mini.basics defaults
 vim.opt.wrap = true
 vim.opt.completeopt = { "menuone", "noselect", "fuzzy" }
+vim.opt.complete = { ".", "u", "t" }
 vim.opt.cursorlineopt = "screenline"
 vim.opt.listchars:append({ tab = "▏ " })
 

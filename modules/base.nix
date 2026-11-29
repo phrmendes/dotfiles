@@ -29,12 +29,12 @@ in
     const = lib.mkOption {
       type = lib.types.submodule {
         options = {
-          name = str "Pedro Mendes" "Full name, used by git and jujutsu.";
+          name = str "Pedro Mendes" "Full name.";
           user = str "phrmendes" "Unix user name.";
-          email = str "pedrohrmendes@proton.me" "Email address, used by git and jujutsu.";
+          email = str "pedrohrmendes@proton.me" "Email address.";
           home = str "/home/phrmendes" "Home directory of the user.";
           serverDomain = str "server.internal" "Domain suffix of the server virtual hosts.";
-          stateVersion = str "26.11" "NixOS release that tracks nixpkgs. Bump it only on purpose.";
+          stateVersion = str "26.11" "NixOS release that tracks nixpkgs.";
           logRetention = str "1week" "Retention of logs and coredumps, as a systemd time span.";
           generations = lib.mkOption {
             type = lib.types.int;

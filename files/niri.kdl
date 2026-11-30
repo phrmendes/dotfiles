@@ -56,7 +56,7 @@ gestures {
     }
 }
 binds {
-    XF86Tools repeat=false {
+    Mod+Grave repeat=false {
         spawn "noctalia" "msg" "panel-toggle" "control-center"
     }
     Mod+Shift+Slash {

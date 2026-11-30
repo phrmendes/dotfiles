@@ -28,11 +28,6 @@ in
         speechd.enable = false;
         upower.enable = true;
 
-        keyd = {
-          enable = true;
-          keyboards.default.settings.main.meta = "overload(meta, f13)";
-        };
-
         greetd = {
           enable = true;
           settings = rec {

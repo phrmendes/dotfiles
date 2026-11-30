@@ -1,6 +1,6 @@
 # Capture with niri, then annotate the result with swappy.
 def main [mode: string = "screenshot"] {
-    let path = "/tmp/niri-screenshot.png"
+    let path = "/tmp/niri/screenshot.png"
 
     ^rm -f $path
     ^niri msg action $mode

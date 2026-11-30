@@ -98,11 +98,11 @@ binds {
     Mod+Shift+Z {
         set-window-height "100%"
     }
-    Mod+F {
-        fullscreen-window
+    Mod+F repeat=false {
+        toggle-window-floating
     }
     Mod+Shift+F {
-        toggle-window-floating
+        fullscreen-window
     }
     Mod+R {
         switch-preset-column-width

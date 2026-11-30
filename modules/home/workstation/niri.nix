@@ -41,18 +41,25 @@
             focus-follows-mouse._props.max-scroll-amount = "0%";
           };
 
-          screenshot-path = "/tmp/niri-screenshot.png";
+          screenshot-path = "/tmp/niri/screenshot.png";
 
           layout = {
             gaps = 4;
             center-focused-column = "never";
             default-column-width = {
-              proportion = 1.0;
+              proportion = 0.5;
             };
             preset-column-widths._children = [
-              { proportion = 1.0; }
+              { proportion = 0.25; }
               { proportion = 0.5; }
-              { proportion = 0.33333; }
+              { proportion = 0.75; }
+              { proportion = 1.0; }
+            ];
+            preset-window-heights._children = [
+              { proportion = 0.25; }
+              { proportion = 0.5; }
+              { proportion = 0.75; }
+              { proportion = 1.0; }
             ];
             border = {
               on = { };

@@ -1,13 +1,14 @@
 {
-  flake.modules.nixos.podman = {
+  flake.modules.nixos.podman = { pkgs, ... }: {
     virtualisation = {
+      containers.containersConf.settings.engine.runtime = "runc";
       podman = {
         enable = true;
+        extraPackages = [ pkgs.runc ];
         dockerCompat = true;
         dockerSocket.enable = true;
         defaultNetwork.settings.dns_enabled = true;
       };
-
     };
 
     systemd = {

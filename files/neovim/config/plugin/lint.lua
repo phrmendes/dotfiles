@@ -20,11 +20,11 @@ safely("later", function()
   end
 
   lint.linters_by_ft = {
-    astro = { "eslint" },
     bash = { "shellcheck" },
     javascript = { "eslint" },
     jinja2 = { "djlint" },
     jsx = { "eslint" },
+    lua = { "selene" },
     nu = { "nu_lint" },
     rust = { "clippy" },
     sh = { "shellcheck" },
@@ -37,6 +37,9 @@ safely("later", function()
   vim.api.nvim_create_autocmd({ "BufWritePost", "BufReadPost", "InsertLeave" }, {
     desc = "Run linters",
     group = vim.api.nvim_create_augroup("UserLint", {}),
-    callback = function() lint.try_lint(nil, { ignore_errors = true }) end,
+    callback = function(event)
+      local cwd = vim.bo[event.buf].filetype == "lua" and vim.fs.root(event.buf, "selene.toml") or nil
+      lint.try_lint(nil, { cwd = cwd, ignore_errors = true })
+    end,
   })
 end)

@@ -6,6 +6,7 @@ if has_nix and nix.bash then vim.env.PATH = vim.fs.dirname(nix.bash) .. ":" .. v
 vim.g.mapleader = " "
 vim.g.maplocalleader = ","
 vim.g.terminalleader = "<c-;>"
+vim.opt.exrc = true
 
 -- treesitter language mappings
 vim.treesitter.language.register("bash", "sh")

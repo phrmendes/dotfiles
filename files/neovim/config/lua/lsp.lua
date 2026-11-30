@@ -1,14 +1,11 @@
-local augroups = {
-  attach = vim.api.nvim_create_augroup("UserLspAttach", {}),
-}
-
 vim.lsp.config("*", {
   capabilities = { workspace = { didChangeWatchedFiles = { dynamicRegistration = true } } },
 })
 
+vim.lsp.semantic_tokens.enable(false)
+
 vim.lsp.enable({
   "ansiblels",
-  "astro",
   "basedpyright",
   "bashls",
   "cssls",
@@ -28,7 +25,6 @@ vim.lsp.enable({
   "pyrefly",
   "ruff",
   "rust_analyzer",
-  "svelte",
   "taplo",
   "texlab",
   "tofu_ls",
@@ -38,7 +34,7 @@ vim.lsp.enable({
 
 vim.api.nvim_create_autocmd("LspAttach", {
   desc = "Configure LSP buffer settings and keymaps",
-  group = augroups.attach,
+  group = vim.api.nvim_create_augroup("UserLspAttach", {}),
   callback = function(event)
     local client = vim.lsp.get_client_by_id(event.data.client_id)
 

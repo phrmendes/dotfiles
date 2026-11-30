@@ -31,7 +31,6 @@ local parsers = {
   "ruby",
   "rust",
   "sql",
-  "svelte",
   "terraform",
   "toml",
   "tsx",

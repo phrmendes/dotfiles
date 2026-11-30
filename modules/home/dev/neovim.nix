@@ -41,10 +41,12 @@
           nu-lint
           nufmt
           prettier
+          selene
           shellcheck
           shellharden
           shfmt
           stylua
+          taplo
           tree-sitter
           vscode-langservers-extracted
           yaml-language-server

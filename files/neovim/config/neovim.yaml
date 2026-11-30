@@ -1,0 +1,36 @@
+base: lua51
+lua_versions:
+  - luajit
+globals:
+  vim:
+    any: true
+  safely:
+    any: true
+  MiniBufremove:
+    any: true
+  MiniCompletion:
+    any: true
+  MiniDiff:
+    any: true
+  MiniExtra:
+    any: true
+  MiniFiles:
+    any: true
+  MiniIcons:
+    any: true
+  MiniKeymap:
+    any: true
+  MiniMisc:
+    any: true
+  MiniNotify:
+    any: true
+  MiniPick:
+    any: true
+  MiniSessions:
+    any: true
+  MiniSnippets:
+    any: true
+  MiniTrailspace:
+    any: true
+  MiniVisits:
+    any: true

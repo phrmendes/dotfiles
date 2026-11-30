@@ -21,7 +21,6 @@ safely("later", function()
       },
     },
     formatters_by_ft = {
-      astro = { "prettier" },
       bash = { "shellharden", "shfmt" },
       css = { "prettier" },
       go = { "gofumpt" },

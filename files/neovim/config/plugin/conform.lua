@@ -7,8 +7,8 @@ safely("later", function()
         command = "nu-lint",
         args = function(_, ctx)
           local args = { "--fix", "--stdin" }
-          local root = vim.fs.root(ctx.buf, "nu-lint.toml")
-          if root then vim.list_extend(args, { "--config", vim.fs.joinpath(root, "nu-lint.toml") }) end
+          local root = vim.fs.root(ctx.buf, ".nu-lint.toml")
+          if root then vim.list_extend(args, { "--config", vim.fs.joinpath(root, ".nu-lint.toml") }) end
           return args
         end,
         stdin = true,

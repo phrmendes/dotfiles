@@ -2,8 +2,6 @@ vim.lsp.config("*", {
   capabilities = { workspace = { didChangeWatchedFiles = { dynamicRegistration = true } } },
 })
 
-vim.lsp.semantic_tokens.enable(false)
-
 vim.lsp.enable({
   "ansiblels",
   "basedpyright",
@@ -40,11 +38,19 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     if not client then return end
 
+    local omnifunc
+
+    local enable_semantic_tokens = vim.tbl_contains({ "lua" }, vim.bo[event.buf].filetype)
+
+    vim.lsp.semantic_tokens.enable(enable_semantic_tokens, { bufnr = event.buf })
+
     if vim.bo[event.buf].filetype == "sql" then
-      vim.bo[event.buf].omnifunc = "vim_dadbod_completion#omni"
+      omnifunc = "vim_dadbod_completion#omni"
     else
-      vim.bo[event.buf].omnifunc = "v:lua.MiniCompletion.completefunc_lsp"
+      omnifunc = "v:lua.MiniCompletion.completefunc_lsp"
     end
+
+    vim.bo[event.buf].omnifunc = omnifunc
 
     require("keymaps.lsp")(client, event.buf)
   end,

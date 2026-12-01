@@ -3,8 +3,8 @@ safely("later", function()
 
   lint.linters.nu_lint = function()
     local args = { "--format", "compact" }
-    local root = vim.fs.root(0, "nu-lint.toml")
-    if root then vim.list_extend(args, { "--config", vim.fs.joinpath(root, "nu-lint.toml") }) end
+    local root = vim.fs.root(0, ".nu-lint.toml")
+    if root then vim.list_extend(args, { "--config", vim.fs.joinpath(root, ".nu-lint.toml") }) end
 
     return {
       cmd = "nu-lint",

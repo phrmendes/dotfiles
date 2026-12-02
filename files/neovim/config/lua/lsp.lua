@@ -40,10 +40,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     local omnifunc
 
-    local enable_semantic_tokens = vim.tbl_contains({ "lua" }, vim.bo[event.buf].filetype)
-
-    vim.lsp.semantic_tokens.enable(enable_semantic_tokens, { bufnr = event.buf })
-
     if vim.bo[event.buf].filetype == "sql" then
       omnifunc = "vim_dadbod_completion#omni"
     else

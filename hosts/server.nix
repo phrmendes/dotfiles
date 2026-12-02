@@ -85,6 +85,11 @@ in
         "dotfiles"
       ];
 
+      boot.kernelParams = [
+        "usb-storage.quirks=152d:0583:u"
+        "usbcore.quirks=152d:0583:k"
+      ];
+
       boot.initrd = {
         availableKernelModules = [ "r8169" ];
         systemd.network = {

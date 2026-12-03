@@ -103,10 +103,14 @@ in
 
       config = {
         networking.firewall = {
-          allowedTCPPorts = [ 22000 ];
+          allowedTCPPorts = [
+            22000
+            53317
+          ];
           allowedUDPPorts = [
             21027
             22000
+            53317
           ];
         };
 

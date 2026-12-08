@@ -1,3 +1,5 @@
+if vim.g.ssh then return end
+
 safely("later", function()
   local has_nix, nix = pcall(require, "nix.neovim")
 

@@ -1,3 +1,5 @@
+if vim.g.ssh then return end
+
 safely("now", function()
   require("todotxt").setup({
     todotxt = vim.fs.joinpath(vim.env.HOME, "Documents", "notes", "todo.txt"),

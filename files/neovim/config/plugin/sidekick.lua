@@ -1,3 +1,5 @@
+if vim.g.ssh then return end
+
 safely("now", function()
   local cli = require("sidekick.cli")
 

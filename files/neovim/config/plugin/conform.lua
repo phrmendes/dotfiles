@@ -1,3 +1,5 @@
+if vim.g.ssh then return end
+
 safely("later", function()
   require("conform").setup({
     notify_on_error = false,

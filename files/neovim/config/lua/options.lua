@@ -48,21 +48,8 @@ vim.lsp.log.set_level("error")
 vim.opt.foldenable = false
 
 -- clipboard
+if vim.g.ssh then vim.g.clipboard = "osc52" end
 vim.schedule(function() vim.opt.clipboard = "unnamedplus" end)
-
-if vim.env.SSH_TTY then
-  vim.g.clipboard = {
-    name = "OSC 52",
-    copy = {
-      ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
-      ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
-    },
-    paste = {
-      ["+"] = require("vim.ui.clipboard.osc52").paste("+"),
-      ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
-    },
-  }
-end
 
 -- treat '-' as part of a word
 vim.opt.iskeyword:append("-")

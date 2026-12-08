@@ -1,3 +1,5 @@
+if vim.g.ssh then return end
+
 vim.g.slime_target = "neovim"
 vim.g.slime_no_mappings = true
 

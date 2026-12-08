@@ -1,3 +1,5 @@
+if vim.g.ssh then return end
+
 safely("filetype:python,lua,javascript,typescript", function()
   local refactoring = require("refactoring")
   local debug = require("refactoring.debug")

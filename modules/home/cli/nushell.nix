@@ -8,6 +8,17 @@
     {
       home.sessionPath = [ "$HOME/.local/bin" ];
 
+      xdg.configFile."nushell/autoload/90-external-completions.nu".text = ''
+        $env.config.completions.external.completer = {|place|
+          let command = ($place.command | first | default "")
+          if $command == "nh" {
+            null
+          } else {
+            do $carapace_completer $place
+          }
+        }
+      '';
+
       programs.nushell = {
         enable = true;
         package = pkgs.local.nushell;

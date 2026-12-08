@@ -55,5 +55,6 @@ _G.safely = require("mini.misc").safely
 
 require("options")
 require("autocmds")
+require("commands")
 require("lsp")
 require("keymaps")

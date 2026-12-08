@@ -149,9 +149,9 @@
     "type": "github",
     "owner": "phrmendes",
     "repo": "nsm",
-    "rev": "d5ff1a14241b3f46d40190e6e07f71bf2f03c1a2",
-    "narHash": "sha256-A7Ri5Mz7sLomLF/PhHVlysHw4cJhmnXzqCaLJ0m1Wo4=",
-    "lastModified": 1796100227,
+    "rev": "943a1dbbc190201069690b7c6d8e5f3f251fd6df",
+    "narHash": "sha256-/XaDmzF73FNdX6DRS6tVfa8hcWoSyX6grXXflD5lgEs=",
+    "lastModified": 1796770933,
     "public": true
   },
   "pi": {

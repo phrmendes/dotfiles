@@ -7,6 +7,12 @@ local icons = {
   Stopped = " ",
 }
 
+---@class UserDapConfiguration
+---@field type string
+---@field request "launch"|"attach"
+---@field name string
+---@field [string] any
+---@type UserDapConfiguration[]
 local configs = {
   {
     type = "python",
@@ -70,7 +76,7 @@ safely("later", function()
   )
 
   vim.iter(configs):each(
-    ---@param config dap.Configuration
+    ---@param config UserDapConfiguration
     function(config)
       local type = config.type
 

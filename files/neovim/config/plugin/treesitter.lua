@@ -39,10 +39,6 @@ local parsers = {
   "yaml",
 }
 
-local function warn(message)
-  vim.schedule(function() vim.notify("tree-sitter download failed: " .. vim.trim(message), vim.log.levels.WARN) end)
-end
-
 safely("now", function()
   local treesitter = require("nvim-treesitter")
   local installed = treesitter.get_installed()
@@ -65,17 +61,48 @@ safely("now", function()
 
   vim.fn.mkdir(bin, "p")
 
-  vim.net.request(url, { outpath = archive }, function(err)
-    if err then return warn(err) end
+  ---@param message string
+  ---@return nil
+  local function warn(message) vim.notify("tree-sitter download failed: " .. vim.trim(message), vim.log.levels.WARN) end
 
-    vim.system({ "gzip", "-df", archive }, {}, function(result)
+  vim
+    .async
+    ---@async
+    ---@return nil
+    .run(function()
+      local err = vim.async.await(
+        ---@param callback fun(err?: string, response?: vim.net.request.Response)
+        ---@return vim.async.Closable
+        function(callback) return vim.net.request("GET", url, { outpath = archive }, callback) end
+      )
+
+      if err then
+        warn(tostring(err))
+        return nil
+      end
+
+      local result ---@type vim.SystemCompleted
+
+      vim.async.await(
+        ---@param callback fun()
+        ---@return vim.SystemObj
+        function(callback)
+          return vim.system({ "gzip", "-df", archive }, {}, function(completed)
+            result = completed
+            callback()
+          end)
+        end
+      )
+
       if result.code ~= 0 then
         vim.fs.rm(archive, { force = true })
-        return warn(result.stderr)
+        warn(result.stderr or ("gzip failed with exit code " .. result.code))
+        return nil
       end
 
       vim.uv.fs_chmod(vim.fs.joinpath(bin, "tree-sitter"), tonumber("755", 8))
-      vim.schedule(function() treesitter.install(pending) end)
+      treesitter.install(pending)
+      return nil
     end)
-  end)
+    :raise_on_error()
 end)

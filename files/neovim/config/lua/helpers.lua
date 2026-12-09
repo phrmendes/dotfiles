@@ -145,12 +145,12 @@ end
 M.treesitter = function(buf, lang)
   if not pcall(vim.treesitter.start, buf, lang) then return end
 
-  vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+  vim.bo[buf].indentexpr = require("nvim-treesitter").indentexpr
 
   local win = vim.fn.bufwinid(buf)
 
   if win ~= -1 then
-    vim.wo[win].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+    vim.wo[win].foldexpr = vim.treesitter.foldexpr
     vim.wo[win].foldmethod = "expr"
   end
 end

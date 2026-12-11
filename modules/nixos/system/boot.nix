@@ -46,7 +46,10 @@ in
           ];
           luks.devices."crypted" = {
             device = "/dev/disk/by-partlabel/disk-main-luks";
-            crypttabExtraOpts = [ "tpm2-device=auto" ];
+            crypttabExtraOpts = [
+              "tpm2-device=auto"
+              "token-timeout=10s"
+            ];
           };
           systemd = {
             initrdBin = with pkgs; [ dialog ];

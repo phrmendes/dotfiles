@@ -1,7 +1,7 @@
 vim.api.nvim_create_user_command(
   "Focus",
   (function()
-    local enabled = tue
+    local enabled = true
 
     return function()
       enabled = not enabled

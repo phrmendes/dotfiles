@@ -1,4 +1,4 @@
-if vim.g.ssh then return end
+if vim.g.core_only then return end
 
 safely("later", function()
   local lint = require("lint")

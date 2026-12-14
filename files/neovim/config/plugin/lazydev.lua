@@ -1,4 +1,4 @@
-if vim.g.ssh then return end
+if vim.g.core_only then return end
 
 safely("filetype:lua", function()
   local has_nix, nix = pcall(require, "nix.neovim")

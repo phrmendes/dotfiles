@@ -1,4 +1,4 @@
-vim.g.ssh = vim.env.SSH_CONNECTION ~= nil or vim.env.SSH_TTY ~= nil
+vim.g.core_only = vim.env.NVIM_APPNAME == "nvim-remote"
 
 local plugins = {
   external = vim.fs.joinpath(vim.fn.stdpath("data"), "site", "pack", "external", "start"),
@@ -6,6 +6,7 @@ local plugins = {
     "https://github.com/MagicDuck/grug-far.nvim",
     "https://github.com/NeogitOrg/neogit",
     "https://github.com/TheNoeTrevino/haunt.nvim",
+    "https://github.com/b0o/SchemaStore.nvim",
     "https://github.com/esmuellert/codediff.nvim",
     "https://github.com/nvim-mini/mini.nvim",
     "https://github.com/neovim/nvim-lspconfig",
@@ -25,7 +26,6 @@ local plugins = {
     "https://codeberg.org/mfussenegger/nvim-dap-python",
     "https://github.com/Saecki/crates.nvim",
     "https://github.com/ThePrimeagen/refactoring.nvim",
-    "https://github.com/b0o/SchemaStore.nvim",
     "https://github.com/folke/lazydev.nvim",
     "https://github.com/folke/sidekick.nvim",
     "https://github.com/igorlfs/nvim-dap-view",
@@ -48,7 +48,7 @@ local plugins = {
   },
 }
 
-vim.pack.add(vim.g.ssh and plugins.core or vim.list_extend(vim.deepcopy(plugins.core), plugins.full), {
+vim.pack.add(vim.g.core_only and plugins.core or vim.list_extend(vim.deepcopy(plugins.core), plugins.full), {
   load = function(plug)
     if vim.uv.fs_stat(vim.fs.joinpath(plugins.external, plug.spec.name)) then return end
 

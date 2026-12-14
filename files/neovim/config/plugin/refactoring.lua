@@ -1,4 +1,4 @@
-if vim.g.ssh then return end
+if vim.g.core_only then return end
 
 safely("filetype:python,lua,javascript,typescript", function()
   local refactoring = require("refactoring")

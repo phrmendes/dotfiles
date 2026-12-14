@@ -1,4 +1,4 @@
-if vim.g.ssh then return end
+if vim.g.core_only then return end
 
 vim.g.db_ui_dotenv_variable_prefix = "DADBOD_"
 vim.g.db_ui_use_nerd_fonts = 1

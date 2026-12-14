@@ -1,9 +1,19 @@
 {
   flake.modules.nixos.forcePassphrase =
-    { config, pkgs, ... }:
+    {
+      config,
+      pkgs,
+      ...
+    }:
     let
       stamp = "luks-passphrase-stamp";
       hours = 48;
+      name = "crypted";
+      unit = "systemd-cryptsetup@${name}";
+      cryptsetup = "${config.boot.initrd.systemd.package}/bin/systemd-cryptsetup";
+      unlock = pkgs.writeShellScript "force-passphrase" (
+        builtins.readFile ../../../files/scripts/force-passphrase.sh
+      );
     in
     {
       boot.initrd = {
@@ -12,25 +22,29 @@
           "nls_cp437"
           "nls_iso8859-1"
         ];
+
+        luks.devices.${name}.crypttabExtraOpts = [ ];
+
         systemd = {
-          extraBin.tpm2_pcrextend = "${pkgs.tpm2-tools}/bin/tpm2_pcrextend";
-          services.force-passphrase = {
-            description = "Turn the TPM PIN off for one boot when the passphrase is due";
-            wantedBy = [ "initrd.target" ];
-            before = [ "systemd-cryptsetup@crypted.service" ];
-            unitConfig.DefaultDependencies = false;
-            serviceConfig = {
-              Type = "oneshot";
-              TimeoutStartSec = 30;
-            };
+          storePaths = [ unlock ];
+          extraBin.cryptsetup = "${pkgs.cryptsetup}/bin/cryptsetup";
+          extraBin.timeout = "${pkgs.coreutils}/bin/timeout";
+          services.${unit} = {
+            overrideStrategy = "asDropin";
+            wants = [ "systemd-ask-password-console.path" ];
+            after = [ "systemd-ask-password-console.path" ];
+            serviceConfig.ExecStart = [
+              ""
+              unlock
+            ];
             environment = {
+              NAME = name;
+              CRYPTSETUP = cryptsetup;
               ESP = config.fileSystems."/boot".device;
               STAMP = stamp;
               INTERVAL = toString (hours * 3600);
-              POISON = builtins.hashString "sha256" "force-passphrase";
-              TPM2TOOLS_TCTI = "device:/dev/tpmrm0";
+              TPM_TIMEOUT = "90";
             };
-            script = builtins.readFile ../../../files/scripts/force-passphrase.sh;
           };
         };
       };
@@ -45,7 +59,7 @@
           Type = "oneshot";
           RemainAfterExit = true;
         };
-        script = "date +%s > /boot/${stamp}";
+        script = "date +%s > /boot/${stamp} && sync";
       };
     };
 }

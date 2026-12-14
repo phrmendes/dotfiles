@@ -23,7 +23,7 @@ vim.opt.wrap = true
 vim.opt.completeopt = { "menuone", "noselect", "fuzzy" }
 vim.opt.complete = { ".", "u", "t" }
 vim.opt.cursorlineopt = "screenline"
-vim.opt.listchars:append({ tab = "▏ " })
+vim.opt.listchars:append("tab:▏ ")
 
 -- tabs and indentation
 vim.opt.expandtab = true
@@ -47,9 +47,15 @@ vim.lsp.log.set_level("error")
 -- fold
 vim.opt.foldenable = false
 
--- clipboard
-if vim.g.ssh then vim.g.clipboard = "osc52" end
-vim.schedule(function() vim.opt.clipboard = "unnamedplus" end)
+-- clipboard: over SSH, copy with <leader>y (OSC 52) and never read the terminal clipboard (no kitty prompt)
+local ssh = vim.env.SSH_CONNECTION or vim.env.SSH_TTY
+
+if ssh then vim.g.clipboard = "osc52" end
+
+vim.async.run(function()
+  vim.async.sleep(0)
+  if not ssh then vim.opt.clipboard = "unnamedplus" end
+end)
 
 -- treat '-' as part of a word
 vim.opt.iskeyword:append("-")
@@ -128,10 +134,13 @@ vim.iter(plugins):each(function(plugin) vim.g["loaded_" .. plugin] = true end)
 vim.api.nvim_create_autocmd({ "WinLeave", "BufWinEnter" }, {
   desc = "Keep terminal windows on the last line so they follow output",
   callback = function(event)
-    if vim.bo[event.buf].buftype ~= "terminal" then return end
+    if vim.bo[event.buf].buftype == "terminal" then
+      local last = vim.api.nvim_buf_line_count(event.buf)
 
-    local last = vim.api.nvim_buf_line_count(event.buf)
-
-    vim.iter(vim.fn.win_findbuf(event.buf)):each(function(win) vim.api.nvim_win_set_cursor(win, { last, 0 }) end)
+      vim.iter(vim.fn.win_findbuf(event.buf)):each(function(win)
+        ---@cast win integer
+        vim.api.nvim_win_set_cursor(win, { last, 0 })
+      end)
+    end
   end,
 })

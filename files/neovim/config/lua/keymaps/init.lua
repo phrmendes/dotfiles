@@ -31,6 +31,7 @@ vim.keymap.set("n", "<leader>bk", require("helpers").keep_current_buffer, { desc
 vim.keymap.set("n", "<leader>bG", "<cmd>blast<cr>", { desc = "Last" })
 vim.keymap.set("n", "<leader>bg", "<cmd>bfirst<cr>", { desc = "First" })
 vim.keymap.set("n", "<leader>q", require("helpers").quit_or_detach, { desc = "Quit" })
+vim.keymap.set({ "n", "x" }, "<leader>y", '"+y', { desc = "Yank to clipboard" })
 
 vim.keymap.set("n", "<leader>u", function()
   vim.cmd.packadd("nvim.undotree")

@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  serverAddress = config.const.lan.serverAddress;
+  lanSubnet = config.const.lan.subnet;
 in
 {
   flake.modules.nixos.pikvm =
@@ -146,7 +146,7 @@ in
         virtualHosts."_" = {
           default = true;
           extraConfig = ''
-            allow ${serverAddress};
+            allow ${lanSubnet};
             allow 127.0.0.1;
             allow ::1;
             deny all;

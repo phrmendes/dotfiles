@@ -26,8 +26,6 @@
     {
       imports = [ inputs.noctalia.homeModules.default ];
 
-      stylix.targets.qt.enable = lib.mkForce false;
-
       programs.noctalia = {
         enable = true;
         systemd.enable = true;
@@ -165,8 +163,9 @@
           };
 
           location = {
-            auto_locate = false;
-            address = "São Paulo";
+            auto_locate = true;
+            latitude = -23.5505;
+            longitude = -46.6333;
           };
           weather = {
             enabled = true;

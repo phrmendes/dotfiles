@@ -34,10 +34,5 @@
           package = pkgs.morewaita-icon-theme;
         };
       };
-
-      qt = {
-        enable = true;
-        platformTheme.name = "gtk3";
-      };
     };
 }

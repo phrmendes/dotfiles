@@ -29,6 +29,11 @@ in
       homeDir = config.home.homeDirectory;
     in
     {
+      xdg.configFile."autostart/syncthingtray.desktop".text = ''
+        [Desktop Entry]
+        Hidden=true
+      '';
+
       services.syncthing = {
         enable = true;
         tray.enable = true;

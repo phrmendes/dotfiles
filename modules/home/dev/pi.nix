@@ -48,7 +48,7 @@
 
       home = {
         activation.atuinPiHook = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-          run ${lib.getExe pkgs.atuin} hook install pi
+          run ${lib.getExe pkgs.atuin} setup --only --agent-history --agents pi
         '';
         sessionVariables = {
           AGENT_BROWSER_EXECUTABLE_PATH = "${pkgs.ungoogled-chromium}/bin/chromium";

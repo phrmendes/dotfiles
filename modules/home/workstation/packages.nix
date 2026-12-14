@@ -10,6 +10,7 @@
         gcolor3
         gnome-disk-utility
         handy
+        kooha
         libqalculate
         lima
         loupe

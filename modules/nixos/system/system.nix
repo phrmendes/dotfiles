@@ -10,7 +10,15 @@ in
 
       environment.systemPackages = [ pkgs.smartmontools ];
 
-      networking.networkmanager.enable = true;
+      networking = {
+        networkmanager.enable = true;
+        timeServers = [
+          "162.159.200.1" # time.cloudflare.com
+          "162.159.200.123" # time.cloudflare.com
+          "129.6.15.28" # time-a-g.nist.gov
+          "129.6.15.29" # time-b-g.nist.gov
+        ];
+      };
 
       security.pki.certificateFiles = [ ../../../files/ca.crt ];
       virtualisation.containers.enable = true;

@@ -4,7 +4,7 @@ let
 in
 {
   flake.modules.nixos.podmanServer =
-    { config, pkgs, ... }:
+    { config, ... }:
     {
       age.secrets."dockerhub.json" = config.utils.mkSecretReadable {
         file = ../../../secrets/dockerhub.age.json;
@@ -26,7 +26,7 @@ in
           after = [ "network-online.target" ];
           wants = [ "network-online.target" ];
           wantedBy = [ "multi-user.target" ];
-          path = [ pkgs.podman ];
+          path = [ config.virtualisation.podman.package ];
           serviceConfig = {
             Type = "oneshot";
             RemainAfterExit = true;

@@ -37,7 +37,7 @@ read_crypttab() {
 split_opts() {
   base_opts=
   IFS=,
-  for opt in "${opts[@]}"; do
+  for opt in $opts; do
     case $opt in
     tpm2-* | token-timeout=*) ;;
     *) base_opts=${base_opts:+$base_opts,}$opt ;;
@@ -49,7 +49,7 @@ split_opts() {
 # Print the cryptsetup flags that match the crypttab options.
 cryptsetup_flags() {
   IFS=,
-  for opt in "${opts[@]}"; do
+  for opt in $opts; do
     case $opt in
     discard) printf '%s\n' --allow-discards ;;
     no-read-workqueue) printf '%s\n' --perf-no_read_workqueue ;;

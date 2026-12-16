@@ -60,7 +60,18 @@ in
             overrideFolders = false;
           };
 
-          programs.kitty.settings.hide_window_decorations = lib.mkForce "no";
+          programs.kitty = with pkgs; {
+            settings.hide_window_decorations = lib.mkForce "no";
+            package = symlinkJoin {
+              name = "kitty-deck";
+              paths = [ kitty ];
+              nativeBuildInputs = [ makeWrapper ];
+              postBuild = ''
+                wrapProgram $out/bin/kitty --set __EGL_VENDOR_LIBRARY_FILENAMES ${mesa}/share/glvnd/egl_vendor.d/50_mesa.json
+              '';
+            };
+          };
+
           programs.starship.enableBashIntegration = false;
           xdg.systemDirs.config = [ "/etc/xdg" ];
           targets.genericLinux.enable = true;

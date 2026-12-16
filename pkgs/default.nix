@@ -50,5 +50,6 @@ in
   );
   screenshot = writeNuBin { name = "screenshot"; } (builtins.readFile ../files/scripts/screenshot.nu);
   sync-repos = pkgs.callPackage ./sync-repos.nix { inherit writeNuBin; };
+  unlock-vault = writeNuBin { name = "unlock-vault"; } (builtins.readFile ../files/scripts/unlock-vault.nu);
   vpn = pkgs.callPackage ./vpn.nix { inherit writeNuBin; };
 }

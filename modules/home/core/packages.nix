@@ -12,6 +12,7 @@
       proton-vpn
       worktrunk
       local.gcp
+      local.unlock-vault
     ];
   };
 }

@@ -9,8 +9,8 @@
         fragments
         gcolor3
         gnome-disk-utility
+        gpu-screen-recorder-gtk
         handy
-        kooha
         libqalculate
         lima
         loupe

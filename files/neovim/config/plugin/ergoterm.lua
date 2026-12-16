@@ -34,7 +34,7 @@ safely("later", function()
 
   local function term(name) return { args = { ("name=%q"):format(name) } } end
 
-  vim.keymap.set({ "n", "t" }, leader .. leader, function() (et.get_target_for_bang() or et:new()):toggle() end, { desc = "Toggle terminal" })
+  vim.keymap.set({ "n", "t" }, leader .. "t", function() (et.get_target_for_bang() or et:new()):toggle() end, { desc = "Toggle terminal" })
   vim.keymap.set({ "n", "t" }, leader .. "]", function() require("helpers").ergoterm.cycle(1) end, { desc = "Next terminal" })
   vim.keymap.set({ "n", "t" }, leader .. "[", function() require("helpers").ergoterm.cycle(-1) end, { desc = "Previous terminal" })
   vim.keymap.set({ "n", "t" }, leader .. "s", "<cmd>TermSelect<cr>", { desc = "Select terminal" })

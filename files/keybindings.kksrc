@@ -2,35 +2,24 @@
 Name=Deck
 
 [kwin][Global Shortcuts]
-Switch Window Left=Meta+H
-Switch Window Down=Meta+J
-Switch Window Up=Meta+K
-Switch Window Right=Meta+L
-Window One Screen to the Left=Meta+Shift+H
-Window to Next Desktop=Meta+Shift+J
-Window to Previous Desktop=Meta+Shift+K
-Window One Screen to the Right=Meta+Shift+L
+Window to Next Desktop=Meta+}
+Window to Previous Desktop=Meta+{
+Window to Next Screen=Meta+Shift+N
+Window to Previous Screen=Meta+Shift+P
 Switch to Next Screen=Meta+N
 Switch to Previous Screen=Meta+P
 Switch to Previous Desktop=Meta+[
 Switch to Next Desktop=Meta+]
-Switch to Desktop 1=Meta+1
-Switch to Desktop 2=Meta+2
-Switch to Desktop 3=Meta+3
-Window to Desktop 1=Meta+Shift+1
-Window to Desktop 2=Meta+Shift+2
-Window to Desktop 3=Meta+Shift+3
 Window Close=Meta+Q
 Window Minimize=Meta+M
 Window Maximize=Meta+Z
-Window Fullscreen=Meta+Shift+F
-Window Quick Tile Left=Meta+Ctrl+H
-Window Quick Tile Bottom=Meta+Ctrl+J
-Window Quick Tile Top=Meta+Ctrl+K
-Window Quick Tile Right=Meta+Ctrl+L
+Window Quick Tile Left=Meta+Shift+H
+Window Quick Tile Bottom=Meta+Shift+J
+Window Quick Tile Top=Meta+Shift+K
+Window Quick Tile Right=Meta+Shift+L
 Edit Tiles=Meta+T
 Overview=Meta+Tab
-Walk Through Windows=none
+Walk Through Windows=Alt+Tab
 
 [ksmserver][Global Shortcuts]
 Lock Session=none
@@ -40,6 +29,3 @@ activate task manager entry 1=none
 activate task manager entry 2=none
 activate task manager entry 3=none
 manage activities=none
-
-[kitty.desktop][Global Shortcuts]
-_launch=Meta+Return

@@ -1,7 +1,7 @@
 {
   "plugins": {
     "SchemaStore.nvim": {
-      "rev": "fedd44cc5302fb574bee8342e076df752d3873e8",
+      "rev": "0cb3bd8fb50772b568e1bb175e893ebf77571876",
       "src": "https://github.com/b0o/SchemaStore.nvim"
     },
     "async.nvim": {
@@ -13,7 +13,7 @@
       "src": "https://github.com/m00qek/baleia.nvim"
     },
     "bib.nvim": {
-      "rev": "84619d1875bf993f36197e05d2d445b55badd583",
+      "rev": "670c2024098be3ceba3fe836509e5798089a9165",
       "src": "https://github.com/phrmendes/bib.nvim"
     },
     "codediff.nvim": {
@@ -57,19 +57,19 @@
       "src": "https://github.com/tadmccorkle/markdown.nvim"
     },
     "mini.nvim": {
-      "rev": "074335cd1d1877d67b4458c3b6a149bb606bfe75",
+      "rev": "f611abdd2ce4fc5851ff971b914848c98054fe46",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "neogit": {
-      "rev": "cfc6900807fdd7b0da77dfdb4ecba8a3cb06ed9e",
+      "rev": "d2e984a303db33cf8575201b6a96e29bf757bbcf",
       "src": "https://github.com/NeogitOrg/neogit"
     },
     "notes.nvim": {
-      "rev": "da4bc7255783d08f740a36b7e5b3c83f285ee795",
+      "rev": "26d9ef7b45cdc4e9d589a570b4c53408c41fc173",
       "src": "https://github.com/phrmendes/notes.nvim"
     },
     "nsm": {
-      "rev": "943a1dbbc190201069690b7c6d8e5f3f251fd6df",
+      "rev": "6c0ff2b215bae264121aaf5a6450300c2779ea52",
       "src": "https://github.com/phrmendes/nsm"
     },
     "nvim-ansible": {
@@ -93,7 +93,7 @@
       "src": "https://codeberg.org/mfussenegger/nvim-dap-python"
     },
     "nvim-dap-view": {
-      "rev": "0d5e27fc6ce2b1cb92f988b33cd83114c8187f44",
+      "rev": "e5a14a9dbbf8ffe53b590adcc097a8e7f3dd4d60",
       "src": "https://github.com/igorlfs/nvim-dap-view"
     },
     "nvim-lint": {
@@ -101,7 +101,7 @@
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-lspconfig": {
-      "rev": "6b6f65de414c5e5962ce4f68e2a73bb4affcf334",
+      "rev": "6658acf2ccc5234cc779207df69e0c82abb6b5f4",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-treesitter": {
@@ -109,7 +109,7 @@
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-treesitter-context": {
-      "rev": "67f432e59ebddc2a65535b81750cb68e73d11e01",
+      "rev": "020b45f4e7ae427bbd1f2379079c13b34319fd3b",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-context"
     },
     "nvim-treesitter-textobjects": {
@@ -137,7 +137,7 @@
       "src": "https://github.com/kkharji/sqlite.lua"
     },
     "todotxt.nvim": {
-      "rev": "84472b9de1bc768e46b1169a6dc79644dbdbcb53",
+      "rev": "85b95d2377e097e47d33a5d2b79056fbc75d1342",
       "src": "https://github.com/phrmendes/todotxt.nvim"
     },
     "vim-abolish": {
@@ -153,7 +153,7 @@
       "src": "https://github.com/kristijanhusak/vim-dadbod-completion"
     },
     "vim-dadbod-ui": {
-      "rev": "0295f0360f9f6eace055a4897e1b288ac1a6722d",
+      "rev": "1edcd6540ef1b248909734d48db05ed902666d93",
       "src": "https://github.com/kristijanhusak/vim-dadbod-ui"
     },
     "vim-slime": {

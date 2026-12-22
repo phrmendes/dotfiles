@@ -110,7 +110,12 @@ in
 
         treefmt.config = {
           projectRootFile = "flake.nix";
-          settings.excludes = [ ".tack/default.nix" ];
+          settings.excludes = [
+            ".tack/default.nix"
+            ".tack/pins.lock.json"
+            "files/neovim/config/nvim-pack-lock.json"
+            "secrets/**"
+          ];
           programs = {
             nixfmt.enable = true;
             deadnix.enable = true;
@@ -129,6 +134,7 @@ in
             ${pkgs.bash}/bin/bash -n "$f"
             shellcheck --rcfile ${../.shellcheckrc} -S error "$f"
           done
+
           touch $out
         '';
       };

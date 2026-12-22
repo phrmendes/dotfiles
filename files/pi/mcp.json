@@ -2,9 +2,7 @@
   "mcpServers": {
     "agent-browser": {
       "command": "agent-browser",
-      "args": [
-        "mcp"
-      ]
+      "args": ["mcp"]
     },
     "atlassian": {
       "url": "https://mcp.atlassian.com/v2/mcp",
@@ -12,9 +10,7 @@
     },
     "atuin": {
       "command": "atuin",
-      "args": [
-        "mcp"
-      ],
+      "args": ["mcp"],
       "description": "Search shell history"
     },
     "k8s": {

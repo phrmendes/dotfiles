@@ -1,13 +1,8 @@
 {
-  "deniedTools": [
-    "mcp__atlassian__executeDestructive",
-    "mcp__k8s__apply_k8s_resource"
-  ],
+  "deniedTools": ["mcp__atlassian__executeDestructive", "mcp__k8s__apply_k8s_resource"],
   "profiles": {
     "work": {
-      "match": [
-        "/mnt/external/projects/iplanrio/**"
-      ],
+      "match": ["/mnt/external/projects/iplanrio/**"],
       "deniedTools": [
         "mcp__agent_browser__agent_browser_check",
         "mcp__agent_browser__agent_browser_click",

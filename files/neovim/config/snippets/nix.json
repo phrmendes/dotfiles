@@ -30,11 +30,6 @@
     "prefix": "hmm"
   },
   "Flake github input": {
-    "body": [
-      "${name} = {",
-      "\tflake = false;",
-      "\turl = \"github:${owner}/${repo}\";",
-      "};"
-    ]
+    "body": ["${name} = {", "\tflake = false;", "\turl = \"github:${owner}/${repo}\";", "};"]
   }
 }

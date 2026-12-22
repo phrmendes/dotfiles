@@ -23,16 +23,12 @@ safely("later", function()
 
   lint.linters_by_ft = {
     bash = { "shellcheck" },
-    javascript = { "eslint" },
     jinja2 = { "djlint" },
-    jsx = { "eslint" },
     lua = { "selene" },
     nu = { "nu_lint" },
     rust = { "clippy" },
     sh = { "shellcheck" },
     terraform = { "tflint" },
-    tsx = { "eslint" },
-    typescript = { "eslint" },
     ["yaml.ansible"] = { "ansible_lint" },
   }
 

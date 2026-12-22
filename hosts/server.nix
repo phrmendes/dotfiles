@@ -65,21 +65,55 @@ in
         useDHCP = false;
         useNetworkd = true;
       };
-      systemd.network = {
-        enable = true;
-        networks."10-lan" = lanNetwork;
+      services = {
+        resolved.enable = false;
+        caddy.virtualHosts = config.caddy.mkVhost {
+          name = "kvm";
+          port = 80;
+          upstream = "${settings.lan.kvmAddress}:80";
+        };
       };
-      services.resolved.enable = false;
-      services.caddy.virtualHosts = config.caddy.mkVhost {
-        name = "kvm";
-        port = 80;
-        upstream = "${settings.lan.kvmAddress}:80";
-      };
+
       time.hardwareClockInLocalTime = lib.mkForce true;
 
       security.sudo.wheelNeedsPassword = false;
 
       externalDisk.device = "/dev/disk/by-label/dock";
+
+      systemd = {
+        network = {
+          enable = true;
+          networks."10-lan" = lanNetwork;
+        };
+
+        services.recover-external-disk = {
+          description = "Recover the external disk mount";
+          serviceConfig = {
+            Type = "oneshot";
+            Restart = "on-failure";
+            RestartSec = "2min";
+            RestartSteps = 5;
+            RestartMaxDelaySec = "30min";
+          };
+          script = ''
+            if ${pkgs.util-linux}/bin/mountpoint --quiet /mnt/external; then
+              exit 0
+            fi
+
+            echo "/mnt/external is not mounted. Attempting mnt-external.mount." >&2
+            ${pkgs.systemd}/bin/systemctl start mnt-external.mount
+          '';
+        };
+
+        timers.recover-external-disk = {
+          wantedBy = [ "timers.target" ];
+          timerConfig = {
+            OnBootSec = "2m";
+            OnUnitActiveSec = "5m";
+            Unit = "recover-external-disk.service";
+          };
+        };
+      };
 
       environment.persistence."/persist".users.${settings.user}.directories = [
         "dotfiles"

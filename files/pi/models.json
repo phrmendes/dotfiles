@@ -17,10 +17,7 @@
             "output": 10
           },
           "id": "salesforce/gemini-4-argon",
-          "input": [
-            "text",
-            "image"
-          ],
+          "input": ["text", "image"],
           "maxTokens": 32768,
           "name": "Gemini 4 Argon",
           "reasoning": true,
@@ -53,10 +50,7 @@
             "output": 20
           },
           "id": "salesforce-anthropic/claude-opus-5-5",
-          "input": [
-            "text",
-            "image"
-          ],
+          "input": ["text", "image"],
           "maxTokens": 128000,
           "name": "Claude Opus 5.5",
           "reasoning": true
@@ -70,10 +64,7 @@
             "output": 10
           },
           "id": "salesforce-anthropic/claude-sonnet-5-5",
-          "input": [
-            "text",
-            "image"
-          ],
+          "input": ["text", "image"],
           "maxTokens": 128000,
           "name": "Claude Sonnet 5.5",
           "reasoning": true
@@ -87,10 +78,7 @@
             "output": 0.5
           },
           "id": "salesforce-anthropic/claude-haiku-5-5",
-          "input": [
-            "text",
-            "image"
-          ],
+          "input": ["text", "image"],
           "maxTokens": 128000,
           "name": "Claude Haiku 5.5",
           "reasoning": true
@@ -112,10 +100,7 @@
             "output": 10
           },
           "id": "salesforce-openai/gpt-6.1-sol",
-          "input": [
-            "text",
-            "image"
-          ],
+          "input": ["text", "image"],
           "maxTokens": 128000,
           "name": "GPT-6.1 Sol",
           "reasoning": true
@@ -129,10 +114,7 @@
             "output": 5
           },
           "id": "salesforce-openai/gpt-6.1-terra",
-          "input": [
-            "text",
-            "image"
-          ],
+          "input": ["text", "image"],
           "maxTokens": 128000,
           "name": "GPT-6.1 Terra",
           "reasoning": true

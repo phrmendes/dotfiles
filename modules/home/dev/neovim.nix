@@ -40,7 +40,8 @@
           nixfmt
           nu-lint
           nufmt
-          prettier
+          oxfmt
+          oxlint
           selene
           shellcheck
           shellharden
@@ -48,7 +49,9 @@
           stylua
           taplo
           tree-sitter
-          vscode-langservers-extracted
+          vscode-css-languageserver
+          vscode-html-languageserver
+          vscode-json-languageserver
           yaml-language-server
         ];
       };

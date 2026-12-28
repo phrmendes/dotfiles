@@ -55,8 +55,8 @@
             "application/zip" = "org.gnome.FileRoller.desktop";
             "application/x-tar" = "org.gnome.FileRoller.desktop";
             "application/x-7z-compressed" = "org.gnome.FileRoller.desktop";
-            "application/x-bittorrent" = "de.haeckerfelix.Fragments.desktop";
-            "x-scheme-handler/magnet" = "de.haeckerfelix.Fragments.desktop";
+            "application/x-bittorrent" = "transmission-gtk.desktop";
+            "x-scheme-handler/magnet" = "transmission-gtk.desktop";
             "inode/directory" = "org.gnome.Nautilus.desktop";
             "application/json" = "org.daa.NeovimGtk.desktop";
             "application/toml" = "org.daa.NeovimGtk.desktop";

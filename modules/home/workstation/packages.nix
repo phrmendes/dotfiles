@@ -6,7 +6,7 @@
     home.packages =
       (with pkgs; [
         file-roller
-        fragments
+        transmission_4-gtk
         gcolor3
         gnome-disk-utility
         gpu-screen-recorder-gtk

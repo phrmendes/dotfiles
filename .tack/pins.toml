@@ -81,6 +81,7 @@ unpack = "file"
 
 [inputs.stylix]
 url = "github:danth/stylix"
+frozen = "e58bc9045048a20e8e69198b698924c3eac045e5"
 
 [inputs.stylix.follows]
 nixpkgs = "nixpkgs"

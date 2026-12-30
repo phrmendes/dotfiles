@@ -8,6 +8,7 @@
     "impermanence": "github:nix-community/impermanence",
     "import-tree": "github:vic/import-tree",
     "kvmd": "github:pikvm/kvmd?ref=v4.180",
+    "ncro": "github:manic-systems/ncro",
     "neovim-nightly": "github:nix-community/neovim-nightly-overlay",
     "nix-flatpak": "github:gmodena/nix-flatpak",
     "nix-index-database": "github:nix-community/nix-index-database",
@@ -98,6 +99,15 @@
       "hash": "sha256-4GhB16b/7FE2friWLSEA1dXHJ2+IGINHl4QfvYBsvhE=",
       "outHash": "sha256-rpo1ZsnLfBU42NxUn0WpqsM5ScegbG+JUzNtfVDKJt4="
     },
+    "public": true
+  },
+  "ncro": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "ncro",
+    "rev": "45aa2149b43dee4f14e149999e6553194c0e20c1",
+    "narHash": "sha256-seIR4yVCQcCjETPQPBMjF0gS7pNZtLJbB8IgsEXSSMk=",
+    "lastModified": 1798161819,
     "public": true
   },
   "neovim-nightly": {

@@ -6,6 +6,11 @@
         file = ../../../secrets/ddclient.age.txt;
       };
 
+      systemd.services.ddclient = {
+        after = [ "nscd.service" ];
+        requires = [ "nscd.service" ];
+      };
+
       services.ddclient = {
         enable = true;
         protocol = "dyndns2";

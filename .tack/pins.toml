@@ -95,3 +95,9 @@ nixpkgs = "nixpkgs"
 [inputs.tack]
 url = "github:manic-systems/tack/v2.0.0"
 exclude_follow = ["*"]
+
+[inputs.ncro]
+url = "github:manic-systems/ncro"
+
+[inputs.ncro.follows]
+nixpkgs = "nixpkgs"

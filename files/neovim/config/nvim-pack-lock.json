@@ -1,7 +1,7 @@
 {
   "plugins": {
     "SchemaStore.nvim": {
-      "rev": "3a9dea9448259063ca79554e8ddec0f8fe1e8015",
+      "rev": "21dd77529da03ed7f7e233dd4c7e67b6f31e2690",
       "src": "https://github.com/b0o/SchemaStore.nvim"
     },
     "async.nvim": {
@@ -13,7 +13,7 @@
       "src": "https://github.com/m00qek/baleia.nvim"
     },
     "bib.nvim": {
-      "rev": "670c2024098be3ceba3fe836509e5798089a9165",
+      "rev": "2cdddeaa94a1509a912954babca4b07f00133cda",
       "src": "https://github.com/phrmendes/bib.nvim"
     },
     "codediff.nvim": {
@@ -25,7 +25,7 @@
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "crates.nvim": {
-      "rev": "c5c50753e2b067b0a78eb96e6b3abccd960f7b8d",
+      "rev": "dcd196764be634f5f2902ce27f0ad6b306782998",
       "src": "https://github.com/Saecki/crates.nvim"
     },
     "ergoterm.nvim": {
@@ -37,7 +37,7 @@
       "src": "https://github.com/rafamadriz/friendly-snippets"
     },
     "grug-far.nvim": {
-      "rev": "a3491e3ddae72013a10dd8bd6bdc8c026222da41",
+      "rev": "7efd55045b98fb471d625e8aa1f74484ea6551e3",
       "src": "https://github.com/MagicDuck/grug-far.nvim"
     },
     "haunt.nvim": {
@@ -49,7 +49,7 @@
       "src": "https://github.com/qvalentin/helm-ls.nvim"
     },
     "lazydev.nvim": {
-      "rev": "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d",
+      "rev": "0583847fc59842925555f133113fe920dbce07c8",
       "src": "https://github.com/folke/lazydev.nvim"
     },
     "markdown.nvim": {
@@ -57,19 +57,19 @@
       "src": "https://github.com/tadmccorkle/markdown.nvim"
     },
     "mini.nvim": {
-      "rev": "0ba9b9911720938f22d7c0bbdd6fd116888f6ddd",
+      "rev": "c2aa48557b5ee2feed264bfdaef22e6aa3f38055",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "neogit": {
-      "rev": "d2e984a303db33cf8575201b6a96e29bf757bbcf",
+      "rev": "1f2c554eef4b98d0df4cd39ddd877086eb1e4920",
       "src": "https://github.com/NeogitOrg/neogit"
     },
     "notes.nvim": {
-      "rev": "26d9ef7b45cdc4e9d589a570b4c53408c41fc173",
+      "rev": "3ef2dcc9b186b867cbdd7a9f769eb4352292fcf6",
       "src": "https://github.com/phrmendes/notes.nvim"
     },
     "nsm": {
-      "rev": "6c0ff2b215bae264121aaf5a6450300c2779ea52",
+      "rev": "5206a41c8dab2e1ab3c0a74345a06296e05d3757",
       "src": "https://github.com/phrmendes/nsm"
     },
     "nvim-ansible": {
@@ -101,11 +101,11 @@
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-lspconfig": {
-      "rev": "69e09c3172550c5c345ebdde6e57e9967733c0d9",
+      "rev": "82a7c21e36349252857e12188f991c0316d1fa9e",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-treesitter": {
-      "rev": "bd2f04e914c14758628908b07439165861055615",
+      "rev": "d15c74f141f3517cd7578a1e6c41db280ddf6f6e",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-treesitter-context": {
@@ -121,11 +121,11 @@
       "src": "https://github.com/jbyuki/one-small-step-for-vimkind"
     },
     "quicker.nvim": {
-      "rev": "1f2d24cba52d2cd6ab48a99a8a62df7e67a9cb69",
+      "rev": "20aec20f2685cc7df04966f51b9d47f6ed5a98a2",
       "src": "https://github.com/stevearc/quicker.nvim"
     },
     "refactoring.nvim": {
-      "rev": "6eb1eaf0401a3c51a906a78f546aac4a41378b4c",
+      "rev": "0624c15f4073e8bbaa335deba189f5730b060897",
       "src": "https://github.com/ThePrimeagen/refactoring.nvim"
     },
     "sidekick.nvim": {
@@ -137,7 +137,7 @@
       "src": "https://github.com/kkharji/sqlite.lua"
     },
     "todotxt.nvim": {
-      "rev": "85b95d2377e097e47d33a5d2b79056fbc75d1342",
+      "rev": "556fb2b6c108b4f6d2f2149b63d62251d0cb252b",
       "src": "https://github.com/phrmendes/todotxt.nvim"
     },
     "vim-abolish": {
@@ -153,7 +153,7 @@
       "src": "https://github.com/kristijanhusak/vim-dadbod-completion"
     },
     "vim-dadbod-ui": {
-      "rev": "1edcd6540ef1b248909734d48db05ed902666d93",
+      "rev": "50d138979ff58fc5c4a7ab756292e43f819ab4eb",
       "src": "https://github.com/kristijanhusak/vim-dadbod-ui"
     },
     "vim-slime": {

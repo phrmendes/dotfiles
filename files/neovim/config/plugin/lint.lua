@@ -23,13 +23,10 @@ safely("later", function()
 
   lint.linters_by_ft = {
     bash = { "shellcheck" },
-    jinja2 = { "djlint" },
     lua = { "selene" },
     nu = { "nu_lint" },
     rust = { "clippy" },
     sh = { "shellcheck" },
-    terraform = { "tflint" },
-    ["yaml.ansible"] = { "ansible_lint" },
   }
 
   vim.api.nvim_create_autocmd({ "BufWritePost", "BufReadPost", "InsertLeave" }, {
